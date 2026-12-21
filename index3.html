@@ -11,49 +11,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17" defer></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
-  <!-- disable right-click and devtools -->
-  <script>
-  // 1. Disable Right-Click Context Menu
-  document.addEventListener('contextmenu', function (event) {
-    if (event.target.closest('.editor')) {
-      return;
-    }
-
-    event.preventDefault();
-  });
-  // 2. Disable DevTools Keyboard Shortcuts
-  document.addEventListener('keydown', function (event) {
-    // Block F12
-    if (event.key === 'F12') {
-      event.preventDefault();
-    }
-    // Block Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+Shift+C (DevTools)
-    if (event.ctrlKey && event.shiftKey && ['I', 'J', 'C'].includes(event.key.toUpperCase())) {
-      event.preventDefault();
-    }
-    // Block Ctrl+U (View Source)
-    if (event.ctrlKey && event.key.toUpperCase() === 'U') {
-      event.preventDefault();
-    }
-  });
-  document.querySelectorAll("body a").forEach(link => {
-
-    link.addEventListener("click", function (event) {
-
-        const currentURL = new URL(window.location.href);
-        const targetURL = new URL(this.href);
-
-        if (currentURL.href === targetURL.href) {
-
-            // Prevent unnecessary page reload
-            event.preventDefault();
-
-            // Notify the user
-            alert("You're already viewing this page.");
-        }
-    });
-});
-  </script>
+  <!--disable right-click and devtools--><script>document.addEventListener('contextmenu',function(event){if(event.target.closest('.editor')){return;}event.preventDefault();});document.addEventListener('keydown',function(event){if(event.key==='F12'){event.preventDefault();}if(event.ctrlKey&&event.shiftKey&&['I','J','C'].includes(event.key.toUpperCase())){event.preventDefault();}if(event.ctrlKey&&event.key.toUpperCase()==='U'){event.preventDefault();}});document.querySelectorAll("body a").forEach(link=>{link.addEventListener("click",function(event){const currentURL=new URL(window.location.href);const targetURL=new URL(this.href);if(currentURL.href===targetURL.href){event.preventDefault();alert("You're already viewing this page.");}});});</script>
   <style>
     :root, [data-theme="emerald"] {
       --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
