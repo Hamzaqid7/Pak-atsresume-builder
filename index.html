@@ -7,8 +7,8 @@
   <meta name="keywords" content="ATS resume builder, ATS-compliant resume, resume audit, pre-build resume audit, CV maker, free resume builder, Modern Tech Minimal template, resume parser, import resume, local storage resume builder, ATSResume Studio, Pakistan resume builder">
   <meta name="description" content="Build ATS-compliant resumes with pre-build audits, local saving, and guided steps from details to export. Try ATSResume Studio free with sample data.">
   <title>ATSResume Studio — ATS-Compliant Resume Builder</title>
-  <link rel="icon" type="image/x-icon" href="Images/favicon.ico">
-  <link rel="preload" href="Images/ATS-Resume_logo.svg" as="image" type="image/svg+xml" />
+  <link rel="icon" type="image/x-icon" href="Images/flag-merged_logo.ico">
+  <link rel="preload" href="Images/flag-merged_logo.svg" as="image" type="image/svg+xml" />
   <script src="https://cdn.tailwindcss.com/3.4.17" defer></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
@@ -126,6 +126,16 @@
     header p, header span {
       cursor: default;
     }
+    label {
+      cursor: pointer;
+      font-size: 14px !important;
+    }
+    .custom24m {
+      margin-top: 24px !important;
+    }
+    textarea {
+      min-height: 180px;
+    }
     /* Signature Interactive 3D Background Canvas */
     #bg-3d-canvas {
       position: fixed;
@@ -134,7 +144,7 @@
       height: 100%;
       z-index: 0;
       pointer-events: none;
-      opacity: 1;
+      opacity: 0.2;
     }
     /* Icon-only Back/Continue buttons on screens <= 424px to prevent overflow */
     @media (max-width: 424px) {
@@ -168,6 +178,9 @@
     main {
       position: relative;
       z-index: 1;
+    }
+    main div {
+      align-self: center;
     }
     #app-view {
       min-height: 660px;
@@ -344,7 +357,6 @@
     /* Balanced tablet layout (768px–991px) for header & resume status bar */
     @media (min-width: 768px) and (max-width: 991px) {
       .tablet-header-inner {
-        flex-direction: column !important;
         align-items: center !important;
         justify-content: center !important;
         text-align: center !important;
@@ -356,10 +368,9 @@
         text-align: left !important;
       }
       .tablet-header-actions {
-        width: 100%;
-        justify-content: center !important;
-        gap: 0.5rem !important;
-        flex-wrap: wrap !important;
+        width: 75%;
+        gap: 0.5rem;
+        flex-wrap: wrap;
       }
       .tablet-header-actions > button,
       .tablet-header-actions > span,
@@ -453,6 +464,9 @@
         max-width: 1440px !important;
         width: 90% !important;
       }
+      main {
+        background-color: #1d7d0a42 !important;
+      }
     }
 
     /* Custom Theme Dropdown Menu */
@@ -481,7 +495,9 @@
     .theme-dropdown-btn[aria-expanded="true"] .theme-chevron {
       transform: rotate(180deg);
     }
-
+    #theme-dropdown .lucide-palette {
+      display: none;
+    }
     /* Bootstrap Tooltip Styles (visually balanced & theme-aware) */
     .tooltip {
       --bs-tooltip-zindex: 1080;
@@ -775,7 +791,7 @@
   <div id="page-loader" role="status" aria-live="polite" aria-label="Loading ATSResume Studio">
     <div class="loader-content">
       <div class="loader-brand">
-        <img src="Images/ATS-Resume_logo.svg" alt="" width="40" height="40">
+        <img src="Images/flag-merged_logo.svg" alt="" width="40" height="40">
       </div>
       <div class="loader-copy">
         <div class="loader-title">ATSResume Studio</div>
@@ -794,23 +810,23 @@
 
   <!-- Top Navigation & Stepper -->
   <header class="no-print sticky top-0 z-30 brand-header-bar backdrop-blur-md">
-    <div class="tablet-header-inner max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-4 text-center lg:text-left">
-      <div class="tablet-header-brand flex flex-col sm:flex-row items-center gap-2 sm:gap-2.5">
+    <div class="tablet-header-inner max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex lg:flex-row items-center justify-between lg:justify-between gap-4 text-center lg:text-left">
+      <div class="tablet-header-brand flex justify-center sm:flex-row items-center gap-2 sm:gap-2.5">
         <div class="w-10 h-10 rounded-xl flex items-center justify-center">
           <a href="index.html">
-            <img src="Images/ATS-Resume_logo.svg" alt="ATSResume Studio Logo" width="28" height="28">
+            <img src="Images/flag-merged_logo.svg" alt="ATSResume Studio Logo" width="28" height="28">
           </a>
         </div>
         <div>
           <a href="index.html">
-            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white leading-tight">ATSResume Studio</h1>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white text-start leading-tight">ATSResume Studio</h1>
           </a>
           <p class="text-xs text-slate-300 hidden sm:block">ATS-Compliant Resume Workflow &amp; Pre-Build Audit</p>
         </div>
       </div>
 
       <!-- Quick Actions & Theme Switcher -->
-      <div class="tablet-header-actions flex flex-wrap items-center justify-center lg:justify-end gap-2">
+      <div class="tablet-header-actions flex flex-wrap items-center justify-end lg:justify-end gap-2">
         <span id="storage-status" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium rounded-lg brand-frost-pill" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Changes automatically persist in browser localStorage">
           <i data-lucide="database" class="w-3 h-3 text-teal-300"></i>
           <span id="storage-status-text">Saved locally</span>
@@ -871,8 +887,8 @@
   </header>
 
   <!-- Main Content Container -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-    <div id="app-view"></div>
+  <main class="flex flex-col flex-1 w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div class="max-w-6xl" id="app-view"></div>
   </main>
 
   <!-- Minimalistic Site Footer -->
@@ -880,7 +896,7 @@
     <div class="footer-row mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
       <div class="max-w-md">
         <p class="text-xs font-bold tracking-wide text-white flex items-center justify-center sm:justify-start gap-2">
-          <img src="Images/ATS-Resume_logo.svg" alt="logo" width="24" height="24">
+          <img src="Images/flag-merged_logo.svg" alt="logo" width="24" height="24">
           ATSResume Studio
         </p>
         <p class="text-[11px] text-slate-300 leading-relaxed mt-1">A streamlined, privacy-first Resume Builder Website for crafting clean, ATS-compliant PDF and DOCX resumes directly in your browser.</p>
@@ -933,7 +949,7 @@
       <div class="px-5 sm:px-6 py-4 sm:py-5 border-b saas-header flex items-start justify-between gap-4">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm shrink-0">
-            <img src="Images/ATS-Resume_logo.svg" alt="ATSResume Studio Logo" width="28" height="28">
+            <img src="Images/flag-merged_logo.svg" alt="ATSResume Studio Logo" width="28" height="28">
           </div>
           <div>
             <h2 id="intro-modal-title" class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight">Welcome to ATSResume Studio</h2>
@@ -1322,30 +1338,30 @@ function renderStep1(){const p=state.profile;return `
               <i data-lucide="user" class="w-4 h-4 saas-brand-text"></i>
               <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Personal &amp; Contact Information</h3>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="grid custom24m grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
-                <input type="text" data-bind="personal.fullName" value="${escapeHtml(p.personal.fullName)}" placeholder="e.g., Amina Tariq" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none" />
+                <label for="full-name" class="block text-xs font-semibold text-slate-700 mb-2">Full Name *</label>
+                <input type="text" id="full-name" data-bind="personal.fullName" value="${escapeHtml(p.personal.fullName)}" placeholder="e.g., Amina Tariq" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Target Job Title / Headline</label>
-                <input type="text" data-bind="personal.headline" value="${escapeHtml(p.personal.headline)}" placeholder="e.g., Senior Software Engineer" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none" />
+                <label for="target-job" class="block text-xs font-semibold text-slate-700 mb-2">Target Job Title / Headline</label>
+                <input type="text" id="target-job" data-bind="personal.headline" value="${escapeHtml(p.personal.headline)}" placeholder="e.g., Senior Software Engineer" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address *</label>
-                <input type="email" data-bind="personal.email" value="${escapeHtml(p.personal.email)}" placeholder="you@example.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none" />
+                <label for="email" class="block text-xs font-semibold text-slate-700 mb-2">Email Address *</label>
+                <input type="email" id="email" data-bind="personal.email" value="${escapeHtml(p.personal.email)}" placeholder="you@example.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number *</label>
-                <input type="text" data-bind="personal.phone" value="${escapeHtml(p.personal.phone)}" placeholder="+92 300 000 0000" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none" />
+                <label for="phone" class="block text-xs font-semibold text-slate-700 mb-2">Phone Number *</label>
+                <input type="text" id="phone" data-bind="personal.phone" value="${escapeHtml(p.personal.phone)}" placeholder="+92 300 000 0000" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Location</label>
-                <input type="text" data-bind="personal.location" value="${escapeHtml(p.personal.location)}" placeholder="City, Country" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none" />
+                <label for="location" class="block text-xs font-semibold text-slate-700 mb-2">Location</label>
+                <input type="text" id="location" data-bind="personal.location" value="${escapeHtml(p.personal.location)}" placeholder="City, Country" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">LinkedIn / Portfolio URL</label>
-                <input type="text" data-bind="personal.linkedin" value="${escapeHtml(p.personal.linkedin)}" placeholder="linkedin.com/in/username" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none" />
+                <label for="linkedin" class="block text-xs font-semibold text-slate-700 mb-2">LinkedIn / Portfolio URL</label>
+                <input type="text" id="linkedin" data-bind="personal.linkedin" value="${escapeHtml(p.personal.linkedin)}" placeholder="linkedin.com/in/username" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none" />
               </div>
             </div>
           </section>
@@ -1358,7 +1374,7 @@ function renderStep1(){const p=state.profile;return `
               </div>
               <span class="text-xs text-slate-400">2–4 crisp sentences recommended</span>
             </div>
-            <textarea data-bind="summary" rows="3" placeholder="Summarize your years of experience, core strengths, and measurable impact..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">${escapeHtml(p.summary)}</textarea>
+            <textarea data-bind="summary" rows="3" placeholder="Summarize your years of experience, core strengths, and measurable impact..." class="w-full custom24m rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">${escapeHtml(p.summary)}</textarea>
           </section>
           <!-- Work Experience -->
           <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
@@ -1406,15 +1422,15 @@ function renderStep1(){const p=state.profile;return `
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Technical / Core Skills</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-2">Technical / Core Skills</label>
                 <textarea rows="2" data-bind="skills.technical" placeholder="Python, TypeScript, React, SQL..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">${escapeHtml(p.skills.technical)}</textarea>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Tools &amp; Platforms</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-2">Tools &amp; Platforms</label>
                 <textarea rows="2" data-bind="skills.tools" placeholder="AWS, Docker, Git, Jira..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">${escapeHtml(p.skills.tools)}</textarea>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Soft / Leadership Skills</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-2">Soft / Leadership Skills</label>
                 <textarea rows="2" data-bind="skills.soft" placeholder="System Design, Mentoring, Agile..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">${escapeHtml(p.skills.soft)}</textarea>
               </div>
             </div>
@@ -1474,7 +1490,7 @@ function renderStep3(){const prefs=state.preferences;return `
               <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-2.5">Layout &amp; Typography Controls</h3>
               <div class="space-y-3">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Typography Style</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-2">Typography Style</label>
                   <select data-pref="font" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-emerald-600">
                     <option value="font-sans-clean" ${prefs.font === 'font-sans-clean' ? 'selected' : ''}>Inter / Clean Sans-Serif (Modern ATS Standard)</option>
                     <option value="font-serif-classic" ${prefs.font === 'font-serif-classic' ? 'selected' : ''}>Georgia / Classic Serif (Executive &amp; Academic)</option>
@@ -1482,7 +1498,7 @@ function renderStep3(){const prefs=state.preferences;return `
                   </select>
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Page Density &amp; Spacing</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-2">Page Density &amp; Spacing</label>
                   <select data-pref="density" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-emerald-600">
                     <option value="density-compact" ${prefs.density === 'density-compact' ? 'selected' : ''}>Compact (Maximizes 1-Page Fit)</option>
                     <option value="density-balanced" ${prefs.density === 'density-balanced' ? 'selected' : ''}>Balanced (Recommended Readability)</option>
@@ -1490,7 +1506,7 @@ function renderStep3(){const prefs=state.preferences;return `
                   </select>
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Section Priority Order</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-2">Section Priority Order</label>
                   <select data-pref="sectionOrder" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-emerald-600">
                     <option value="experience-first" ${prefs.sectionOrder === 'experience-first' ? 'selected' : ''}>Experience First (Standard Professional)</option>
                     <option value="education-first" ${prefs.sectionOrder === 'education-first' ? 'selected' : ''}>Education First (Recent Grad / Academic)</option>
@@ -1499,7 +1515,7 @@ function renderStep3(){const prefs=state.preferences;return `
                 </div>
 
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Primary Emphasis</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-2">Primary Emphasis</label>
                   <select data-pref="tone" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-emerald-600">
                     <option value="impact" ${prefs.tone === 'impact' ? 'selected' : ''}>Quantified Impact &amp; Metrics</option>
                     <option value="technical" ${prefs.tone === 'technical' ? 'selected' : ''}>Technical Depth &amp; Architecture</option>
@@ -1513,15 +1529,15 @@ function renderStep3(){const prefs=state.preferences;return `
               <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-2.5">Target Role &amp; Custom Suggestions</h3>
               <div class="space-y-3">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Target Role Title (Optional)</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-2">Target Role Title (Optional)</label>
                   <input type="text" data-pref="targetRole" value="${escapeHtml(prefs.targetRole)}" placeholder="e.g., Product Manager, Data Analyst" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-600" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Target Job Description / Keywords (Optional — powers ATS Keyword Audit)</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-2">Target Job Description / Keywords (Optional — powers ATS Keyword Audit)</label>
                   <textarea rows="4" data-pref="jobDescription" placeholder="Paste the job posting or key skills required..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-600">${escapeHtml(prefs.jobDescription)}</textarea>
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Additional Requirements or Suggestions (Optional)</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-2">Additional Requirements or Suggestions (Optional)</label>
                   <textarea rows="2" data-pref="additionalSuggestions" placeholder="Any specific notes, e.g., Keep under 1 page, highlight AWS..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-600">${escapeHtml(prefs.additionalSuggestions)}</textarea>
                 </div>
               </div>
@@ -1570,13 +1586,13 @@ function renderStep4(){const report=analyzeResume();const tpl=TEMPLATES.find(t=>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">Template</label>
+                  <label class="block text-[11px] font-semibold text-slate-500 mb-2">Template</label>
                   <select id="quick-template" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
                     ${TEMPLATES.map(t => `<option value="${t.id}" ${t.id===state.selectedTemplate?'selected':''}>${t.name}</option>`).join('')}
                   </select>
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">Density</label>
+                  <label class="block text-[11px] font-semibold text-slate-500 mb-2">Density</label>
                   <select id="quick-density" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
                     <option value="density-compact" ${prefs.density === 'density-compact' ? 'selected' : ''}>Compact (1-Page)</option>
                     <option value="density-balanced" ${prefs.density === 'density-balanced' ? 'selected' : ''}>Balanced</option>
@@ -1584,7 +1600,7 @@ function renderStep4(){const report=analyzeResume();const tpl=TEMPLATES.find(t=>
                   </select>
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">Section Order</label>
+                  <label class="block text-[11px] font-semibold text-slate-500 mb-2">Section Order</label>
                   <select id="quick-order" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
                     <option value="experience-first" ${prefs.sectionOrder === 'experience-first' ? 'selected' : ''}>Experience First</option>
                     <option value="education-first" ${prefs.sectionOrder === 'education-first' ? 'selected' : ''}>Education First</option>
