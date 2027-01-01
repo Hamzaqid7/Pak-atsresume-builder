@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Build ATS-compliant resumes with pre-build audits, 4 clean templates, local browser privacy, and instant PDF/DOCX/TXT exports. Try ATSResume Studio free." />
+  <title>ATSResume Studio — Build ATS-Compliant Resumes</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root, [data-theme="emerald"] {
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-serif: Georgia, 'Times New Roman', serif;
+      --bg-page: #f7f7f5;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f3f2ef;
+      --bg-card-tint: #dff4f1;
+      --bg-card-tint-strong: #bceae4;
+      --bg-card-neutral: #e9e7e2;
+      --text-main: #1c1917;
+      --text-muted: #57534e;
+      --border-subtle: #e7e5e4;
+      --brand-primary: #0f2942;
+      --brand-primary-deep: #0b1f33;
+      --brand-primary-light: #163b5c;
+      --brand-secondary: #0d9488;
+      --brand-secondary-hover: #0f766e;
+      --brand-secondary-soft: rgba(13, 148, 136, 0.12);
+      --brand-secondary-glow: #2dd4bf;
+      --brand-nav-bg: linear-gradient(135deg, #0b1f33 0%, #0f2942 62%, #0c4d4a 100%);
+      --brand-hero-gradient: linear-gradient(135deg, #0d9488 0%, #0f766e 52%, #0f2942 100%);
+      --brand: #0d9488;
+      --brand-hover: #0f766e;
+      --brand-soft: #f0fdfa;
+      --brand-soft-text: #0f766e;
+      --brand-border: #99f6e4;
+      --step-line: #d6d3d1;
+      --bento-warm-accent: #0f2942;
+      scroll-behavior: smooth;
+    }
+
+    [data-theme="obsidian"] {
+      --bg-page: #09090b;
+      --bg-surface: #18181b;
+      --bg-surface-alt: #27272a;
+      --bg-card-tint: #1f2228;
+      --bg-card-tint-strong: #272b34;
+      --bg-card-neutral: #222227;
+      --text-main: #fafafa;
+      --text-muted: #a1a1aa;
+      --border-subtle: #2e2e36;
+      --brand-primary: #0f2942;
+      --brand-primary-deep: #091826;
+      --brand-primary-light: #1e293b;
+      --brand-secondary: #d97706;
+      --brand-secondary-hover: #b45309;
+      --brand-secondary-soft: rgba(217, 119, 6, 0.18);
+      --brand-secondary-glow: #fbbf24;
+      --brand-nav-bg: linear-gradient(135deg, #091826 0%, #0f2942 68%, #0a3c39 100%);
+      --brand-hero-gradient: linear-gradient(135deg, #d97706 0%, #b45309 55%, #1c1917 100%);
+      --brand: #d97706;
+      --brand-hover: #b45309;
+      --brand-soft: rgba(217, 119, 6, 0.16);
+      --brand-soft-text: #fbbf24;
+      --brand-border: rgba(217, 119, 6, 0.4);
+      --step-line: #3f3f46;
+      --bento-warm-accent: #fbbf24;
+    }
+
+    [data-theme="terracotta"] {
+      --bg-page: #fcfaf8;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f5f0eb;
+      --bg-card-tint: #fedfd2;
+      --bg-card-tint-strong: #f9bca6;
+      --bg-card-neutral: #eae3dc;
+      --text-main: #1f1a17;
+      --text-muted: #6b5e55;
+      --border-subtle: #e8dfd7;
+      --brand-primary: #1f1a17;
+      --brand-primary-deep: #14110f;
+      --brand-primary-light: #352c27;
+      --brand-secondary: #c2410c;
+      --brand-secondary-hover: #9a3412;
+      --brand-secondary-soft: rgba(194, 65, 12, 0.12);
+      --brand-secondary-glow: #fb923c;
+      --brand-nav-bg: linear-gradient(135deg, #1c1411 0%, #3b1d12 58%, #7c2d12 100%);
+      --brand-hero-gradient: linear-gradient(135deg, #ea580c 0%, #c2410c 55%, #7c2d12 100%);
+      --brand: #c2410c;
+      --brand-hover: #9a3412;
+      --brand-soft: #fff7ed;
+      --brand-soft-text: #9a3412;
+      --brand-border: #fed7aa;
+      --step-line: #ddd0c4;
+      --bento-warm-accent: #9a3412;
+    }
+
+    [data-theme="teal"] {
+      --bg-page: #f5f8f7;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #ebf2f0;
+      --bg-card-tint: #d5ebe7;
+      --bg-card-tint-strong: #b0dbd4;
+      --bg-card-neutral: #e0e8e6;
+      --text-main: #111817;
+      --text-muted: #4b5c58;
+      --border-subtle: #d8e4e1;
+      --brand-primary: #132a26;
+      --brand-primary-deep: #0b1c19;
+      --brand-primary-light: #1e403a;
+      --brand-secondary: #0f766e;
+      --brand-secondary-hover: #115e59;
+      --brand-secondary-soft: rgba(15, 118, 110, 0.12);
+      --brand-secondary-glow: #5eead4;
+      --brand-nav-bg: linear-gradient(135deg, #0b1f1d 0%, #132a26 55%, #0f766e 100%);
+      --brand-hero-gradient: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #132a26 100%);
+      --brand: #0f766e;
+      --brand-hover: #115e59;
+      --brand-soft: #f0fdfa;
+      --brand-soft-text: #115e59;
+      --brand-border: #99f6e4;
+      --step-line: #c5d6d2;
+      --bento-warm-accent: #115e59;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    .font-serif-display { font-family: var(--font-serif); }
+
+    /* Brand Chrome */
+    .brand-header-bar {
+      background: var(--brand-nav-bg);
+      border-bottom: 1px solid rgba(45, 212, 191, 0.22);
+      color: #f8fafc;
+      box-shadow: 0 8px 28px -14px rgba(11, 31, 51, 0.55);
+    }
+    .brand-site-footer {
+      background: var(--brand-nav-bg);
+      border-top: 1px solid rgba(45, 212, 191, 0.22);
+      color: #e2e8f0;
+    }
+    .brand-frost-pill {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .brand-frost-pill:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .btn-brand {
+      background-color: var(--brand);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-brand:hover {
+      background-color: var(--brand-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -10px rgba(13, 148, 136, 0.6);
+    }
+    .btn-outline-brand {
+      background-color: transparent;
+      color: var(--brand);
+      border: 1.5px solid var(--brand);
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+    .btn-outline-brand:hover {
+      background-color: var(--brand);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Surface helpers */
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+    .surface-alt {
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+    }
+    .text-main { color: var(--text-main); }
+    .text-muted { color: var(--text-muted); }
+    .brand-text { color: var(--brand); }
+    .brand-soft-badge {
+      background-color: var(--brand-soft);
+      color: var(--brand-soft-text);
+      border: 1px solid var(--brand-border);
+    }
+
+    /* Bento Cards */
+    .bento-card {
+      border-radius: 1.5rem;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px -22px rgba(15, 41, 66, 0.35);
+    }
+    .bento-tint-card {
+      background: linear-gradient(145deg, var(--bg-card-tint) 0%, var(--bg-card-tint-strong) 100%);
+      color: var(--text-main);
+    }
+    .bento-dark-card {
+      background: radial-gradient(circle at 80% 18%, rgba(45, 212, 191, 0.2), transparent 45%),
+                  linear-gradient(145deg, #0b1f33 0%, #0f2942 55%, #0c3d3c 100%);
+      color: #f8fafc;
+    }
+    .bento-gradient-card {
+      background: var(--brand-hero-gradient);
+      color: #ffffff;
+      position: relative;
+    }
+    .bento-glass-strip {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 28%;
+      background: radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.03) 70%);
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+
+    /* Mode Selector Pills (Top-left Bento) */
+    .mode-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border-radius: 0.85rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.015em;
+      text-align: left;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      color: var(--bento-warm-accent);
+      opacity: 0.72;
+    }
+    .mode-pill:hover { opacity: 1; background: rgba(255,255,255,0.35); }
+    .mode-pill.is-active {
+      background-color: var(--brand);
+      color: #ffffff;
+      opacity: 1;
+      box-shadow: 0 12px 24px -10px rgba(13, 148, 136, 0.55);
+    }
+    [data-theme="obsidian"] .mode-pill:hover { background: rgba(255,255,255,0.08); }
+
+    /* Chat Bubble Float */
+    .audit-bubble {
+      background: rgba(15, 23, 42, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.75rem;
+      color: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      max-width: 100%;
+    }
+
+    /* Why Choose 4-Column Tall Cards */
+    .why-card {
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 410px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .why-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 42px -24px rgba(11, 31, 51, 0.35);
+    }
+
+    /* Template Filter Pills */
+    .filter-pill {
+      padding: 0.45rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--text-muted);
+      transition: all 0.18s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-pill:hover {
+      border-color: var(--brand);
+      color: var(--text-main);
+    }
+    .filter-pill.is-active {
+      background-color: var(--text-main);
+      border-color: var(--text-main);
+      color: var(--bg-surface);
+    }
+
+    /* Mini Resume Preview Cards */
+    .tpl-preview-box {
+      background: #ffffff;
+      color: #111827;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.85rem;
+      padding: 1rem;
+      height: 220px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px -10px rgba(15, 23, 42, 0.18);
+      position: relative;
+      transition: transform 0.25s ease;
+    }
+    .tpl-card:hover .tpl-preview-box {
+      transform: scale(1.015);
+    }
+    .tpl-preview-fade {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 44px;
+      background: linear-gradient(to top, #ffffff 15%, rgba(255,255,255,0));
+      pointer-events: none;
+    }
+
+    /* FAQ Accordion */
+    .faq-item {
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      border-radius: 1rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .faq-item.is-open {
+      border-color: var(--brand);
+      box-shadow: 0 10px 26px -18px rgba(13, 148, 136, 0.45);
+    }
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.26s ease;
+    }
+    .faq-item.is-open .faq-body {
+      grid-template-rows: 1fr;
+    }
+    .faq-body-inner { overflow: hidden; }
+    .faq-chevron { transition: transform 0.24s ease; }
+    .faq-item.is-open .faq-chevron { transform: rotate(180deg); }
+
+    /* Stepper Tabs */
+    .how-tab {
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+    .how-tab:hover { border-color: var(--brand); color: var(--text-main); }
+    .how-tab.is-active {
+      background-color: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+      box-shadow: 0 10px 24px -12px rgba(13, 148, 136, 0.6);
+    }
+
+    /* Theme dropdown */
+    .theme-dropdown-menu {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.25);
+    }
+    .theme-dropdown-item { color: var(--text-main); }
+    .theme-dropdown-item:hover { background-color: var(--bg-surface-alt); }
+    .theme-dropdown-item.is-active {
+      background-color: var(--brand-soft);
+      color: var(--brand-soft-text);
+      font-weight: 600;
+    }
+
+    /* Form Controls */
+    .studio-input {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      border-radius: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.875rem;
+      width: 100%;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      outline: none;
+    }
+    .studio-input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-secondary-soft);
+    }
+    .studio-input::placeholder { color: var(--text-muted); opacity: 0.75; }
+
+    /* Feedback type chip */
+    .fb-type-btn {
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface-alt);
+      color: var(--text-muted);
+      transition: all 0.16s ease;
+    }
+    .fb-type-btn:hover { border-color: var(--brand); color: var(--text-main); }
+    .fb-type-btn.is-active {
+      background-color: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand-soft-text);
+      font-weight: 700;
+    }
+
+    /* Toast */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter { animation: slideUp 0.22s ease-out forwards; }
+
+    /* Subtle dot grid backdrop for hero */
+    .hero-backdrop {
+      background-image: radial-gradient(color-mix(in srgb, var(--brand-secondary) 14%, transparent) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Star rating */
+    .star-btn { color: #cbd5e1; transition: transform 0.15s ease, color 0.15s ease; }
+    .star-btn:hover { transform: scale(1.15); }
+    .star-btn.is-lit { color: #f59e0b; }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background: rgba(11, 31, 51, 0.65);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky SaaS Header -->
+  <header class="sticky top-0 z-40 brand-header-bar backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-9 h-9 rounded-xl bg-white/10 border border-teal-300/35 flex items-center justify-center shadow-sm group-hover:bg-white/15 transition">
+          <svg viewBox="0 0 32 32" class="w-6 h-6" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="24" rx="3" fill="#ffffff" fill-opacity="0.95"/>
+            <rect x="7" y="9" width="10" height="2.4" rx="1.2" fill="#0f2942"/>
+            <rect x="7" y="14" width="10" height="1.8" rx="0.9" fill="#64748b"/>
+            <rect x="7" y="18.2" width="7" height="1.8" rx="0.9" fill="#64748b"/>
+            <circle cx="22.5" cy="21.5" r="6.5" fill="#0d9488" stroke="#0b1f33" stroke-width="1.6"/>
+            <path d="M19.8 21.5l1.8 1.8 3.6-3.7" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm sm:text-base font-bold tracking-tight text-white">ATSResume Studio</div>
+          <div class="text-[10px] text-teal-200/80 hidden sm:block">ATS-Compliant Resume Builder</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+        <a href="#how-it-works" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-200 hover:text-white hover:bg-white/10 transition">How It Works</a>
+        <a href="#why-choose" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-200 hover:text-white hover:bg-white/10 transition">Why Choose</a>
+        <a href="#templates" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-200 hover:text-white hover:bg-white/10 transition">Templates</a>
+        <a href="#faqs" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-200 hover:text-white hover:bg-white/10 transition">FAQs</a>
+        <a href="#feedback" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-200 hover:text-white hover:bg-white/10 transition">Feedback</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Theme Switcher -->
+        <div id="theme-dropdown" class="relative">
+          <button id="theme-dropdown-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Select Color Theme"
+            class="brand-frost-pill inline-flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
+            <span id="theme-current-dot" class="w-2.5 h-2.5 rounded-full ring-1 ring-white/40 shrink-0" style="background-color:#0d9488;"></span>
+            <span id="theme-current-label" class="hidden sm:inline whitespace-nowrap">Emerald SaaS</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-300 shrink-0"></i>
+          </button>
+          <div id="theme-dropdown-menu" role="listbox" class="theme-dropdown-menu hidden absolute right-0 mt-2 w-48 rounded-xl p-1.5 z-50">
+            <button type="button" role="option" data-theme-option="emerald" class="theme-dropdown-item w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs cursor-pointer">
+              <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full" style="background:#0d9488;"></span>Emerald SaaS</span>
+              <i data-lucide="check" class="theme-check w-3.5 h-3.5 hidden"></i>
+            </button>
+            <button type="button" role="option" data-theme-option="obsidian" class="theme-dropdown-item w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs cursor-pointer">
+              <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full" style="background:#d97706;"></span>Obsidian Gold</span>
+              <i data-lucide="check" class="theme-check w-3.5 h-3.5 hidden"></i>
+            </button>
+            <button type="button" role="option" data-theme-option="terracotta" class="theme-dropdown-item w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs cursor-pointer">
+              <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full" style="background:#c2410c;"></span>Terracotta</span>
+              <i data-lucide="check" class="theme-check w-3.5 h-3.5 hidden"></i>
+            </button>
+            <button type="button" role="option" data-theme-option="teal" class="theme-dropdown-item w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs cursor-pointer">
+              <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full" style="background:#0f766e;"></span>Teal Graphite</span>
+              <i data-lucide="check" class="theme-check w-3.5 h-3.5 hidden"></i>
+            </button>
+          </div>
+        </div>
+
+        <a href="index.html" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold btn-brand cursor-pointer">
+          <span>Start Building</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5 -rotate-45"></i>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="btn-mobile-menu" type="button" aria-label="Toggle Menu" aria-expanded="false"
+          class="lg:hidden brand-frost-pill w-9 h-9 rounded-lg inline-flex items-center justify-center cursor-pointer">
+          <i data-lucide="menu" id="icon-mobile-menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-nav" class="hidden lg:hidden border-t border-white/10 px-4 py-3 space-y-1">
+      <a href="#how-it-works" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-100 hover:bg-white/10">How It Works</a>
+      <a href="#why-choose" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-100 hover:bg-white/10">Why Choose</a>
+      <a href="#templates" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-100 hover:bg-white/10">Templates</a>
+      <a href="#faqs" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-100 hover:bg-white/10">FAQs</a>
+      <a href="#feedback" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-100 hover:bg-white/10">Feedback</a>
+      <div class="pt-2">
+        <a href="index.html" target="_blank" class="mobile-nav-link w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold btn-brand">
+          <span>Build Your Resume Free</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- 1. HERO + 2×2 BENTO GRID (Inspired by Image 1) -->
+    <section class="hero-backdrop pt-12 sm:pt-16 pb-12 sm:pb-16 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <!-- Centered Dual-Tone Display Headline -->
+        <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold brand-soft-badge mb-5">
+            <span class="w-1.5 h-1.5 rounded-full" style="background: var(--brand);"></span>
+            <span>Privacy-First · Runs 100% in Your Browser</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-[58px] font-bold tracking-tight leading-[1.08] text-main">
+            Meet <span class="brand-text">ATSResume Studio</span>
+          </h1>
+          <p class="mt-4 text-base sm:text-lg text-muted font-medium leading-relaxed max-w-2xl mx-auto">
+            Craft clean, parser-friendly resumes with a live pre-build ATS audit, 4 proven templates, and instant PDF, DOCX &amp; TXT exports — no sign-up required.
+          </p>
+        </div>
+
+        <!-- 2×2 Bento Feature Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+          <!-- Bento 1 (Top-Left): Interactive Mode Selector -->
+          <div class="bento-card bento-tint-card p-6 sm:p-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-6 min-h-[250px] border border-[var(--border-subtle)]">
+            <div class="flex-1 max-w-xs space-y-2.5">
+              <div id="bento-mode-eyebrow" class="text-[11px] font-bold uppercase tracking-widest opacity-70">FREE MODE</div>
+              <h2 id="bento-mode-title" class="text-2xl sm:text-[28px] font-bold tracking-tight leading-tight">Build without account limits</h2>
+              <p id="bento-mode-desc" class="text-xs sm:text-sm opacity-80 leading-relaxed">Enter your details, try sample data, and export print-ready resumes at zero cost — zero paywalls or watermarks.</p>
+            </div>
+            <div class="sm:w-[190px] shrink-0 space-y-2" role="tablist" aria-label="Studio modes">
+              <button type="button" role="tab" aria-selected="true" data-mode="free" class="mode-pill is-active">
+                <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i>
+                <span>Free</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-mode="audit" class="mode-pill">
+                <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
+                <span>Audit</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-mode="privacy" class="mode-pill">
+                <i data-lucide="lock" class="w-4 h-4 shrink-0"></i>
+                <span>Local</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bento 2 (Top-Right): Dark Surface with Live Audit Feedback Bubbles -->
+          <div class="bento-card bento-dark-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 min-h-[250px]">
+            <div class="max-w-[240px] space-y-2.5">
+              <div class="text-[11px] font-bold uppercase tracking-widest text-teal-300">GUIDED WORKFLOW</div>
+              <h2 class="text-2xl sm:text-[28px] font-bold tracking-tight leading-tight text-white">Feedback that guides</h2>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Paste a job description and watch real-time keyword and metric checks sharpen your resume before you export.</p>
+            </div>
+            <div class="w-full sm:w-[270px] flex flex-col gap-2.5 shrink-0">
+              <div class="audit-bubble self-end">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-teal-300 shrink-0"></i>
+                <span>Contact header is 100% ATS-ready</span>
+              </div>
+              <div class="audit-bubble self-start">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i>
+                <span>3 of 5 bullets include clear metrics</span>
+              </div>
+              <div class="audit-bubble self-end">
+                <i data-lucide="target" class="w-3.5 h-3.5 text-teal-300 shrink-0"></i>
+                <span>Matched 12 / 14 target keywords</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento 3 (Bottom-Left): Neutral Surface with Stacked Customization Preview -->
+          <div class="bento-card surface-alt p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 min-h-[250px]">
+            <div class="flex-1 max-w-xs space-y-2.5">
+              <div class="text-[11px] font-bold uppercase tracking-widest text-muted">FLEXIBLE CONTROLS</div>
+              <h2 class="text-2xl sm:text-[28px] font-bold tracking-tight leading-tight text-main">Customize Freely</h2>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">Switch typography (Inter, Georgia, Calibri), tune page density, and reorder sections for experience, education, or skills first.</p>
+            </div>
+            <div class="w-full sm:w-[215px] shrink-0 space-y-2.5">
+              <div class="surface-card rounded-xl px-3.5 py-2.5 shadow-sm flex items-center justify-between">
+                <span class="text-[11px] font-bold text-main">Inter · Balanced</span>
+                <span class="w-2 h-2 rounded-full" style="background: var(--brand);"></span>
+              </div>
+              <div class="rounded-xl px-3.5 py-4 text-center border border-dashed" style="background: var(--brand-soft); border-color: var(--brand);">
+                <span class="text-[10px] font-bold uppercase tracking-widest brand-text block">Live Section Order</span>
+                <span class="text-xs font-semibold text-main mt-1 block">Experience → Skills → Edu</span>
+              </div>
+              <div class="surface-card rounded-xl px-3.5 py-2.5 shadow-sm flex items-center justify-between opacity-85">
+                <span class="text-[11px] font-semibold text-muted">4 Switchable SaaS Themes</span>
+                <div class="flex gap-1">
+                  <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-orange-700"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento 4 (Bottom-Right): Bold Gradient Card with Score Preview -->
+          <div class="bento-card bento-gradient-card p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 min-h-[250px]">
+            <div class="bento-glass-strip" style="right: 0;"></div>
+            <div class="bento-glass-strip" style="right: 18%;"></div>
+            <div class="relative z-10 flex-1 max-w-xs space-y-2.5">
+              <div class="text-[11px] font-bold uppercase tracking-widest text-white/80">PRE-BUILD AUDIT ENGINE</div>
+              <h2 class="text-2xl sm:text-[28px] font-bold tracking-tight leading-tight text-white">The right score for every role</h2>
+              <p class="text-xs sm:text-sm text-white/85 leading-relaxed">Our 100-point diagnostic checks contact completeness, action verbs, quantified impact, and keyword alignment before download.</p>
+            </div>
+            <div class="relative z-10 shrink-0 bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-4 w-full sm:w-[170px] text-center shadow-lg">
+              <div class="w-16 h-16 mx-auto rounded-full border-4 border-white/85 flex flex-col items-center justify-center bg-white/10">
+                <span id="hero-score-val" class="text-xl font-extrabold text-white leading-none">94</span>
+                <span class="text-[9px] font-bold uppercase tracking-wider text-white/80">/100</span>
+              </div>
+              <div class="mt-2.5 text-[11px] font-semibold text-white">ATS Ready Score</div>
+              <div class="mt-2 h-1.5 w-full bg-white/25 rounded-full overflow-hidden">
+                <div class="h-full bg-white rounded-full" style="width: 94%;"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Centered Action Pair below Bento Grid -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <a href="#templates" class="btn-outline-brand inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold">
+            <span>Explore Templates</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#how-it-works" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-muted hover:text-main transition">
+            <span>See how it works</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HOW IT WORKS (Interactive 5-Step Walkthrough) -->
+    <section id="how-it-works" class="py-14 sm:py-20 px-4 sm:px-6 border-t border-[var(--border-subtle)]">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider brand-soft-badge mb-3">How It Works</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-main">From raw notes to ATS-ready resume in 5 steps</h2>
+          <p class="mt-3 text-sm sm:text-base text-muted">A streamlined, guided workflow modeled for speed, clarity, and maximum parser accuracy.</p>
+        </div>
+
+        <!-- 5 Interactive Step Pills -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 mb-6" role="tablist" aria-label="Workflow steps">
+          <button type="button" role="tab" data-step-tab="1" class="how-tab is-active rounded-xl px-3.5 py-3 text-left flex items-center gap-2.5 cursor-pointer">
+            <span class="w-6 h-6 rounded-full bg-white/20 text-[11px] font-bold flex items-center justify-center shrink-0">1</span>
+            <span class="text-xs font-bold leading-tight">Details</span>
+          </button>
+          <button type="button" role="tab" data-step-tab="2" class="how-tab rounded-xl px-3.5 py-3 text-left flex items-center gap-2.5 cursor-pointer">
+            <span class="w-6 h-6 rounded-full bg-black/10 text-[11px] font-bold flex items-center justify-center shrink-0">2</span>
+            <span class="text-xs font-bold leading-tight">Template</span>
+          </button>
+          <button type="button" role="tab" data-step-tab="3" class="how-tab rounded-xl px-3.5 py-3 text-left flex items-center gap-2.5 cursor-pointer">
+            <span class="w-6 h-6 rounded-full bg-black/10 text-[11px] font-bold flex items-center justify-center shrink-0">3</span>
+            <span class="text-xs font-bold leading-tight">Preferences</span>
+          </button>
+          <button type="button" role="tab" data-step-tab="4" class="how-tab rounded-xl px-3.5 py-3 text-left flex items-center gap-2.5 cursor-pointer">
+            <span class="w-6 h-6 rounded-full bg-black/10 text-[11px] font-bold flex items-center justify-center shrink-0">4</span>
+            <span class="text-xs font-bold leading-tight">Audit Report</span>
+          </button>
+          <button type="button" role="tab" data-step-tab="5" class="how-tab col-span-2 sm:col-span-1 rounded-xl px-3.5 py-3 text-left flex items-center gap-2.5 cursor-pointer">
+            <span class="w-6 h-6 rounded-full bg-black/10 text-[11px] font-bold flex items-center justify-center shrink-0">5</span>
+            <span class="text-xs font-bold leading-tight">Export</span>
+          </button>
+        </div>
+
+        <!-- Step Detail Panel -->
+        <div class="surface-card rounded-3xl p-6 sm:p-8 lg:p-10 shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 space-y-4">
+              <div id="how-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold brand-soft-badge">Step 1 of 5</div>
+              <h3 id="how-title" class="text-2xl sm:text-3xl font-bold tracking-tight text-main">Upload or enter your career details</h3>
+              <p id="how-desc" class="text-sm sm:text-base text-muted leading-relaxed">
+                Start fresh, load realistic sample data in one click, or upload a .json, .txt, or .md file. Our built-in plain-text parser automatically fills contact details, experience, education, and skills.
+              </p>
+              <ul id="how-bullets" class="space-y-2.5 pt-1 text-sm text-main">
+                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 brand-text mt-0.5 shrink-0"></i><span>Structured sections for Contact, Summary, Work, Education &amp; Skills</span></li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 brand-text mt-0.5 shrink-0"></i><span>Optional Projects &amp; Certifications cards for technical roles</span></li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 brand-text mt-0.5 shrink-0"></i><span>Auto-saves every keystroke locally in your browser</span></li>
+              </ul>
+            </div>
+            <div id="how-visual" class="lg:col-span-6 surface-alt rounded-2xl p-5 sm:p-6 min-h-[230px] flex items-center justify-center">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WHY CHOOSE ATSRESUME STUDIO — 4 Tall Vertical Cards (Inspired by Image 3) -->
+    <section id="why-choose" class="py-14 sm:py-20 px-4 sm:px-6 border-t border-[var(--border-subtle)]">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-main">Why choose ATSResume Studio</h2>
+          <p class="mt-3 text-sm sm:text-base text-muted">Everything you need to pass modern Applicant Tracking Systems without fighting clunky word processors.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Card 1: Clean White -->
+          <div class="why-card surface-card shadow-sm">
+            <div>
+              <div class="text-[11px] font-semibold text-muted mb-2">Guided Workflow</div>
+              <h3 class="text-xl font-bold tracking-tight text-main leading-snug">Enter It.<br/>Export It.</h3>
+            </div>
+            <div class="my-6 flex items-center justify-center">
+              <svg viewBox="0 0 180 150" class="w-full max-w-[180px]" aria-hidden="true">
+                <circle cx="90" cy="76" r="52" fill="none" stroke="var(--brand)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <rect x="26" y="18" width="96" height="32" rx="8" fill="var(--bg-surface)" stroke="var(--text-main)" stroke-width="1.4"/>
+                <text x="38" y="38" font-size="9.5" font-weight="600" fill="var(--text-main)">Import details...</text>
+                <rect x="100" y="64" width="66" height="28" rx="8" fill="var(--brand)"/>
+                <text x="133" y="81.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">Export PDF</text>
+                <rect x="18" y="106" width="68" height="26" rx="7" fill="var(--bg-surface)" stroke="var(--text-main)" stroke-width="1.3"/>
+                <text x="52" y="122.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--text-main)">ATS Audit</text>
+              </svg>
+            </div>
+            <p class="text-xs text-muted leading-relaxed">
+              Move smoothly from raw experience to a polished, single-column resume with sample data and clear step validation.
+            </p>
+          </div>
+
+          <!-- Card 2: Soft Neutral -->
+          <div class="why-card border border-[var(--border-subtle)]" style="background-color: var(--bg-card-neutral);">
+            <div>
+              <div class="text-[11px] font-semibold text-muted mb-2">Pre-Build Diagnostics</div>
+              <h3 class="text-xl font-bold tracking-tight text-main leading-snug">Audit Every<br/>Section First.</h3>
+            </div>
+            <div class="my-6 flex items-center justify-center">
+              <div class="p-2.5 rounded-2xl border-2" style="border-color: var(--brand);">
+                <div class="space-y-1.5 w-32">
+                  <div class="text-[10px] font-semibold text-center py-1.5 rounded-lg border border-black/20 bg-white/75 text-[#1c1917]">Contact Header</div>
+                  <div class="text-[10px] font-semibold text-center py-1.5 rounded-lg border border-black/20 bg-white/75 text-[#1c1917]">Quantified Metrics</div>
+                  <div class="text-[10px] font-semibold text-center py-1.5 rounded-lg border border-black/20 bg-white/75 text-[#1c1917]">Keyword Match</div>
+                  <div class="text-[10px] font-semibold text-center py-1.5 rounded-lg border border-black/20 bg-white/75 text-[#1c1917]">Page Estimate</div>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-muted leading-relaxed">
+              Spot missing contact fields, short summaries, weak action verbs, and target-job keyword gaps before you download.
+            </p>
+          </div>
+
+          <!-- Card 3: Soft Brand Tint -->
+          <div class="why-card border border-[var(--border-subtle)]" style="background-color: var(--bg-card-tint);">
+            <div>
+              <div class="text-[11px] font-semibold text-muted mb-2">Multi-Format Export</div>
+              <h3 class="text-xl font-bold tracking-tight text-main leading-snug">Download In<br/>Every Format.</h3>
+            </div>
+            <div class="my-6 flex items-center justify-center">
+              <svg viewBox="0 0 180 140" class="w-full max-w-[180px]" aria-hidden="true">
+                <path d="M52 38 C76 38, 76 70, 90 70" fill="none" stroke="var(--text-main)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.5"/>
+                <path d="M128 32 C104 32, 104 70, 90 70" fill="none" stroke="var(--text-main)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.5"/>
+                <path d="M128 108 C104 108, 104 70, 90 70" fill="none" stroke="var(--text-main)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.5"/>
+                <rect x="68" y="48" width="44" height="44" rx="12" fill="var(--brand)"/>
+                <text x="90" y="74" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">ATS</text>
+                <rect x="18" y="24" width="38" height="28" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+                <text x="37" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#0f2942">PDF</text>
+                <rect x="124" y="18" width="42" height="28" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+                <text x="145" y="36" text-anchor="middle" font-size="10" font-weight="800" fill="#0f2942">DOCX</text>
+                <rect x="124" y="94" width="42" height="28" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+                <text x="145" y="112" text-anchor="middle" font-size="10" font-weight="800" fill="#0f2942">TXT</text>
+              </svg>
+            </div>
+            <p class="text-xs text-muted leading-relaxed">
+              Generate real text-selectable PDFs, native Word (.docx) documents, and copy-ready plain-text versions directly in-browser.
+            </p>
+          </div>
+
+          <!-- Card 4: Deep Navy / Brand Accent -->
+          <div class="why-card text-white shadow-md" style="background: var(--brand-nav-bg);">
+            <div>
+              <div class="text-[11px] font-semibold text-teal-200/90 mb-2">Privacy-First Control</div>
+              <h3 class="text-xl font-bold tracking-tight text-white leading-snug">Your Data Stays<br/>On Your Device.</h3>
+            </div>
+            <div class="my-6 flex items-center justify-center">
+              <svg viewBox="0 0 120 120" class="w-24 h-24" fill="none" aria-hidden="true">
+                <path d="M60 12 L96 26 V58 C96 81 80 99 60 108 C40 99 24 81 24 58 V26 L60 12Z" stroke="#2dd4bf" stroke-width="2.2" fill="rgba(45,212,191,0.12)"/>
+                <path d="M60 22 L87 33 V57 C87 75 74 89 60 97 C46 89 33 75 33 57 V33 L60 22Z" stroke="rgba(255,255,255,0.45)" stroke-width="1.4"/>
+                <path d="M47 60 L56 69 L75 50" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="text-xs text-slate-200/90 leading-relaxed">
+              No cloud uploads, no hidden tracking, and instant local history so you can restore or switch between resumes safely.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RESUME TEMPLATES GALLERY — 4 Templates (Inspired by Image 2) -->
+    <section id="templates" class="py-14 sm:py-20 px-4 sm:px-6 border-t border-[var(--border-subtle)]">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-main">Get started with templates</h2>
+            <p class="text-sm text-muted mt-1.5">4 single-column, parser-safe layouts engineered for zero table or graphic blockers.</p>
+          </div>
+          <!-- Category Filter Pills -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Filter templates">
+            <button type="button" data-tpl-filter="all" class="filter-pill is-active">Featured (4)</button>
+            <button type="button" data-tpl-filter="classic" class="filter-pill">Executive</button>
+            <button type="button" data-tpl-filter="modern" class="filter-pill">Tech Minimal</button>
+            <button type="button" data-tpl-filter="academic" class="filter-pill">Academic</button>
+            <button type="button" data-tpl-filter="compact" class="filter-pill">One-Page</button>
+          </div>
+        </div>
+
+        <!-- 4-Template Gallery Grid -->
+        <div id="template-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Rendered cleanly by JS -->
+        </div>
+
+        <div class="mt-8 text-center">
+          <button id="btn-compare-templates" type="button" class="btn-outline-brand inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">
+            <span>Compare All 4 Templates</span>
+            <i data-lucide="layers" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQs SECTION -->
+    <section id="faqs" class="py-14 sm:py-20 px-4 sm:px-6 border-t border-[var(--border-subtle)]">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-10">
+          <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider brand-soft-badge mb-3">FAQs</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-main">Frequently asked questions</h2>
+          <p class="mt-2.5 text-sm sm:text-base text-muted">Everything you need to know about privacy, ATS parsing, and exports.</p>
+        </div>
+
+        <div id="faq-list" class="space-y-3">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. COMPATIBILITY STRIP + CENTERED FINAL CTA (Inspired by Image 4) -->
+    <section id="cta" class="py-14 sm:py-20 px-4 sm:px-6 border-t border-[var(--border-subtle)]">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-3 text-[11px] font-bold uppercase tracking-widest text-muted">Optimized for standard ATS parsers used with</div>
+        <div class="flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-12 gap-y-4 py-4 text-muted opacity-70 select-none">
+          <span class="text-lg sm:text-xl font-bold tracking-tight">Workday</span>
+          <span class="text-lg sm:text-xl font-semibold tracking-tight">greenhouse</span>
+          <span class="text-lg sm:text-xl font-extrabold tracking-widest">LEVER</span>
+          <span class="text-lg sm:text-xl font-bold tracking-tight">Taleo</span>
+          <span class="text-lg sm:text-xl font-extrabold tracking-tight">iCIMS</span>
+          <span class="text-lg sm:text-xl font-bold tracking-tight">LinkedIn</span>
+          <span class="text-lg sm:text-xl font-semibold tracking-tight">BambooHR</span>
+          <span class="text-lg sm:text-xl font-bold tracking-tight">SmartRecruiters</span>
+        </div>
+
+        <div class="text-center max-w-2xl mx-auto mt-14 sm:mt-16">
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-main">What are you waiting for?</h2>
+          <p class="mt-3.5 text-sm sm:text-base text-muted">
+            Join job seekers building clean, ATS-compliant resumes directly in their browser — no signup, no clutter.
+          </p>
+          <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <a href="index.html" target="_blank" class="btn-brand inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold shadow-md">
+              <span>Get started</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 -rotate-45"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FEEDBACK, SUGGESTIONS & COMPLAINTS SECTION -->
+    <section id="feedback" class="pb-16 sm:pb-20 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto surface-card rounded-3xl p-6 sm:p-8 lg:p-10 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Info -->
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider brand-soft-badge">Suggestions &amp; Feedback</span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-main leading-tight">Help us make ATSResume Studio better</h2>
+            <p class="text-sm text-muted leading-relaxed">
+              Have a feature idea, spotted a layout bug, or want to share a complaint? Leave your message below — submissions are saved locally in your browser preview.
+            </p>
+            <div class="pt-2 space-y-2.5 text-xs text-muted">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg brand-soft-badge inline-flex items-center justify-center shrink-0"><i data-lucide="lightbulb" class="w-3.5 h-3.5"></i></span>
+                <span>Suggest new ATS templates or export options</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg brand-soft-badge inline-flex items-center justify-center shrink-0"><i data-lucide="bug" class="w-3.5 h-3.5"></i></span>
+                <span>Report formatting glitches or parser issues</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg brand-soft-badge inline-flex items-center justify-center shrink-0"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i></span>
+                <span>No personal resume data is ever attached</span>
+              </div>
+            </div>
+
+            <!-- Saved Feedback Toggle -->
+            <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between">
+              <span class="text-xs font-medium text-muted">Your saved notes: <strong id="fb-count" class="text-main">0</strong></span>
+              <button id="btn-toggle-fb-history" type="button" class="text-xs font-semibold brand-text hover:underline cursor-pointer">View submissions</button>
+            </div>
+          </div>
+
+          <!-- Right Form -->
+          <div class="lg:col-span-7">
+            <form id="feedback-form" class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-main mb-2">Feedback Type</label>
+                <div class="flex flex-wrap gap-2" id="fb-type-group">
+                  <button type="button" data-fb-type="Suggestion" class="fb-type-btn is-active px-3 py-1.5 rounded-lg text-xs cursor-pointer">Suggestion</button>
+                  <button type="button" data-fb-type="Complaint / Bug" class="fb-type-btn px-3 py-1.5 rounded-lg text-xs cursor-pointer">Complaint / Bug</button>
+                  <button type="button" data-fb-type="Template Idea" class="fb-type-btn px-3 py-1.5 rounded-lg text-xs cursor-pointer">Template Idea</button>
+                  <button type="button" data-fb-type="Praise" class="fb-type-btn px-3 py-1.5 rounded-lg text-xs cursor-pointer">Praise</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="fb-name" class="block text-xs font-semibold text-main mb-1.5">Name (Optional)</label>
+                  <input id="fb-name" type="text" placeholder="e.g., Amina Tariq" class="studio-input" />
+                </div>
+                <div>
+                  <label for="fb-email" class="block text-xs font-semibold text-main mb-1.5">Email (Optional)</label>
+                  <input id="fb-email" type="email" placeholder="you@example.com" class="studio-input" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-main mb-1.5">Experience Rating</label>
+                <div class="flex items-center gap-1" id="fb-stars" role="radiogroup" aria-label="Rate your experience">
+                  <button type="button" data-star="1" aria-label="1 star" class="star-btn is-lit p-1 cursor-pointer"><i data-lucide="star" class="w-5 h-5 fill-current"></i></button>
+                  <button type="button" data-star="2" aria-label="2 stars" class="star-btn is-lit p-1 cursor-pointer"><i data-lucide="star" class="w-5 h-5 fill-current"></i></button>
+                  <button type="button" data-star="3" aria-label="3 stars" class="star-btn is-lit p-1 cursor-pointer"><i data-lucide="star" class="w-5 h-5 fill-current"></i></button>
+                  <button type="button" data-star="4" aria-label="4 stars" class="star-btn is-lit p-1 cursor-pointer"><i data-lucide="star" class="w-5 h-5 fill-current"></i></button>
+                  <button type="button" data-star="5" aria-label="5 stars" class="star-btn p-1 cursor-pointer"><i data-lucide="star" class="w-5 h-5 fill-current"></i></button>
+                  <span id="fb-rating-label" class="ml-2 text-xs text-muted font-medium">4 / 5</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="fb-message" class="block text-xs font-semibold text-main mb-1.5">Your Suggestion or Complaint *</label>
+                <textarea id="fb-message" rows="4" required placeholder="Tell us what worked well, what broke, or what feature you'd love to see next..." class="studio-input resize-y"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span class="text-[11px] text-muted">Instant client-side confirmation (stored locally)</span>
+                <button type="submit" class="btn-brand inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Submit Feedback</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Recent Submissions Drawer -->
+            <div id="fb-history-panel" class="hidden mt-5 pt-4 border-t border-[var(--border-subtle)] space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-main">Saved Feedback Entries</span>
+                <button id="btn-clear-fb" type="button" class="text-[11px] font-semibold text-rose-500 hover:underline cursor-pointer">Clear all</button>
+              </div>
+              <div id="fb-history-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modern SaaS Footer -->
+  <footer class="brand-site-footer">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-white/15">
+        <!-- Brand Column -->
+        <div class="lg:col-span-2 space-y-3">
+          <a href="#top" class="inline-flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-white/10 border border-teal-300/35 flex items-center justify-center">
+              <svg viewBox="0 0 32 32" class="w-5 h-5" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="24" rx="3" fill="#ffffff" fill-opacity="0.95"/>
+                <rect x="7" y="9" width="10" height="2.4" rx="1.2" fill="#0f2942"/>
+                <rect x="7" y="14" width="10" height="1.8" rx="0.9" fill="#64748b"/>
+                <circle cx="22.5" cy="21.5" r="6.5" fill="#0d9488" stroke="#0b1f33" stroke-width="1.6"/>
+                <path d="M19.8 21.5l1.8 1.8 3.6-3.7" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="text-base font-bold text-white tracking-tight">ATSResume Studio</span>
+          </a>
+          <p class="text-xs text-slate-300 leading-relaxed max-w-sm">
+            A streamlined, privacy-first resume builder for crafting clean, ATS-compliant PDF, DOCX, and TXT resumes directly in your browser.
+          </p>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] text-teal-200">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span>Zero server uploads · Local browser storage</span>
+          </div>
+        </div>
+
+        <!-- Product -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Product</h3>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li><a href="#how-it-works" class="hover:text-teal-300 transition">How It Works</a></li>
+            <li><a href="#why-choose" class="hover:text-teal-300 transition">Why Choose Us</a></li>
+            <li><a href="#templates" class="hover:text-teal-300 transition">Resume Templates</a></li>
+            <li><a href="#cta" class="hover:text-teal-300 transition">ATS Audit Engine</a></li>
+          </ul>
+        </div>
+
+        <!-- Templates -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Templates</h3>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li><button type="button" data-open-tpl="classic" class="hover:text-teal-300 transition cursor-pointer">Classic Executive</button></li>
+            <li><button type="button" data-open-tpl="modern" class="hover:text-teal-300 transition cursor-pointer">Modern Tech Minimal</button></li>
+            <li><button type="button" data-open-tpl="academic" class="hover:text-teal-300 transition cursor-pointer">Academic &amp; Research</button></li>
+            <li><button type="button" data-open-tpl="compact" class="hover:text-teal-300 transition cursor-pointer">Compact One-Page</button></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Support</h3>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li><a href="#faqs" class="hover:text-teal-300 transition">FAQs</a></li>
+            <li><a href="#feedback" class="hover:text-teal-300 transition">Submit Feedback</a></li>
+            <li><a href="#feedback" class="hover:text-teal-300 transition">Report an Issue</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Row -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
+        <p>© <span id="copyright-year">2026</span> ATSResume Studio. All rights reserved.</p>
+        <div class="flex items-center gap-3">
+          <span>Developed by <a href="https://www.linkedin.com/in/hamzaqidwai-wordpress-dev/" target="_blank" rel="noopener noreferrer" class="font-semibold text-teal-300 hover:underline">Hamza Aijaz Qidwai</a></span>
+          <button id="btn-scroll-top" type="button" aria-label="Scroll to top" title="Scroll to top"
+            class="w-9 h-9 rounded-xl bg-white/10 border border-teal-300/30 hover:bg-white/20 inline-flex items-center justify-center text-white transition cursor-pointer">
+            <i data-lucide="arrow-up" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Template Preview Modal -->
+  <div id="tpl-modal" role="dialog" aria-modal="true" aria-labelledby="tpl-modal-title" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="surface-card rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 id="tpl-modal-title" class="text-base font-bold text-main">Template Preview</h3>
+            <span id="tpl-modal-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">100% ATS Safe</span>
+          </div>
+          <p id="tpl-modal-bestfor" class="text-xs text-muted mt-0.5"></p>
+        </div>
+        <button id="btn-close-tpl-modal" type="button" aria-label="Close modal" class="p-1.5 rounded-lg text-muted hover:text-main hover:bg-[var(--bg-surface-alt)] cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="tpl-modal-body" class="p-5 overflow-y-auto bg-slate-100"></div>
+      <div class="px-5 py-3.5 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
+        <span id="tpl-modal-font" class="text-xs text-muted"></span>
+        <div class="flex items-center gap-2">
+          <button id="btn-modal-dismiss" type="button" class="px-4 py-2 text-xs font-semibold text-muted hover:text-main rounded-xl cursor-pointer">Close</button>
+          <button id="btn-use-template" type="button" class="btn-brand inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl cursor-pointer">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+            <span>Select This Template</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comparison Modal -->
+  <div id="compare-modal" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="surface-card rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between">
+        <h3 id="compare-modal-title" class="text-base font-bold text-main">Compare All 4 ATS Templates</h3>
+        <button id="btn-close-compare" type="button" aria-label="Close comparison" class="p-1.5 rounded-lg text-muted hover:text-main cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-[var(--border-subtle)] text-muted uppercase tracking-wider text-[10px]">
+              <th class="py-2.5 pr-4">Template</th>
+              <th class="py-2.5 px-3">ATS Safety</th>
+              <th class="py-2.5 px-3">Default Font</th>
+              <th class="py-2.5 px-3">Header Style</th>
+              <th class="py-2.5 pl-3">Best For</th>
+            </tr>
+          </thead>
+          <tbody id="compare-tbody" class="divide-y divide-[var(--border-subtle)] text-main"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2"></div>
+
+  <script>
+    const THEME_META = {
+      emerald: { label: 'Emerald SaaS', dot: '#0d9488' },
+      obsidian: { label: 'Obsidian Gold', dot: '#d97706' },
+      terracotta: { label: 'Terracotta', dot: '#c2410c' },
+      teal: { label: 'Teal Graphite', dot: '#0f766e' }
+    };
+
+    const BENTO_MODES = {
+      free: {
+        eyebrow: 'FREE MODE',
+        title: 'Build without account limits',
+        desc: 'Enter your details, try sample data, and export print-ready resumes at zero cost — zero paywalls or watermarks.'
+      },
+      audit: {
+        eyebrow: 'AUDIT ENGINE',
+        title: 'Score every bullet before export',
+        desc: 'Get a live 100-point ATS breakdown covering contact info, action verbs, quantified metrics, and target-job keywords.'
+      },
+      privacy: {
+        eyebrow: 'LOCAL PRIVACY',
+        title: 'Keep career data on your device',
+        desc: 'Every edit and resume history snapshot stays inside your browser localStorage. Nothing is uploaded to third-party servers.'
+      }
+    };
+
+    const HOW_STEPS = {
+      1: {
+        badge: 'Step 1 of 5',
+        title: 'Upload or enter your career details',
+        desc: 'Start fresh, load realistic sample data in one click, or upload a .json, .txt, or .md file. Our built-in plain-text parser automatically fills contact details, experience, education, and skills.',
+        bullets: [
+          'Structured sections for Contact, Summary, Work, Education & Skills',
+          'Optional Projects & Certifications cards for technical roles',
+          'Auto-saves every keystroke locally in your browser'
+        ],
+        visual: `
+          <div class="w-full max-w-sm surface-card rounded-xl p-4 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] font-bold text-main border-b border-[var(--border-subtle)] pb-2">
+              <span>Personal &amp; Contact</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] brand-soft-badge">Auto-Saved</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="rounded-lg surface-alt px-2.5 py-2 text-[11px] text-main font-medium">Amina Tariq</div>
+              <div class="rounded-lg surface-alt px-2.5 py-2 text-[11px] text-muted">Karachi, Pakistan</div>
+            </div>
+            <div class="rounded-lg surface-alt px-2.5 py-2 text-[11px] text-muted">Senior Full-Stack Software Engineer</div>
+            <div class="rounded-lg border border-dashed px-3 py-2.5 text-center text-[11px] brand-text font-semibold" style="border-color: var(--brand); background: var(--brand-soft);">
+              Drop .JSON, .TXT, or .MD to auto-parse
+            </div>
+          </div>`
+      },
+      2: {
+        badge: 'Step 2 of 5',
+        title: 'Choose an ATS-compliant template',
+        desc: 'Pick from 4 clean, single-column layouts designed with standard headings and crisp typography — zero parser-blocking tables, icons, or graphics.',
+        bullets: [
+          'Classic Executive, Modern Tech Minimal, Academic & Compact One-Page',
+          'Every layout is rated 99–100% ATS safe',
+          'Switch templates anytime without losing your text'
+        ],
+        visual: `
+          <div class="grid grid-cols-2 gap-3 w-full max-w-sm">
+            <div class="bg-white rounded-xl p-3 border-2 shadow-sm" style="border-color: var(--brand);">
+              <div class="h-2 w-16 rounded bg-slate-800 mb-1"></div>
+              <div class="h-1 w-20 rounded bg-teal-600 mb-2"></div>
+              <div class="h-1 w-full rounded bg-slate-200 mb-1"></div>
+              <div class="h-1 w-5/6 rounded bg-slate-200 mb-2"></div>
+              <div class="text-[9px] font-bold text-teal-700">Modern Tech ✓</div>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-slate-200 opacity-85">
+              <div class="h-2 w-16 mx-auto rounded bg-slate-800 mb-1"></div>
+              <div class="h-1 w-20 mx-auto rounded bg-slate-400 mb-2"></div>
+              <div class="h-1 w-full rounded bg-slate-200 mb-1"></div>
+              <div class="h-1 w-4/6 rounded bg-slate-200 mb-2"></div>
+              <div class="text-[9px] font-semibold text-slate-600 text-center">Classic Exec</div>
+            </div>
+          </div>`
+      },
+      3: {
+        badge: 'Step 3 of 5',
+        title: 'Tune typography, spacing & keywords',
+        desc: 'Dial in your ideal font, density, and section order. Paste your target job description to unlock live keyword matching against your resume.',
+        bullets: [
+          'Choose Inter (Sans), Georgia (Serif), or Calibri (Corporate)',
+          'Compact, Balanced, or Spacious page density presets',
+          'Reorder Experience, Education, or Skills first with one click'
+        ],
+        visual: `
+          <div class="w-full max-w-sm surface-card rounded-xl p-4 shadow-sm space-y-3">
+            <div>
+              <div class="flex justify-between text-[11px] font-semibold text-main mb-1"><span>Page Density</span><span class="brand-text">Balanced</span></div>
+              <div class="h-2 rounded-full surface-alt overflow-hidden"><div class="h-full w-1/2 rounded-full" style="background: var(--brand);"></div></div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">TypeScript ✓</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">Node.js ✓</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">AWS ✓</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">Terraform +</span>
+            </div>
+          </div>`
+      },
+      4: {
+        badge: 'Step 4 of 5',
+        title: 'Review your pre-build ATS report',
+        desc: 'Before generating your final file, inspect your live ATS score out of 100, review word count and page estimate, and fix any flagged warnings inline.',
+        bullets: [
+          'Scores Contact, Sections, Impact, Structure & Keywords',
+          'Side-by-side diagnostic checks with one-click Edit jump links',
+          'Live blueprint preview of your final resume layout'
+        ],
+        visual: `
+          <div class="w-full max-w-sm surface-card rounded-xl p-4 shadow-sm flex items-center gap-4">
+            <div class="w-20 h-20 rounded-full border-4 flex flex-col items-center justify-center shrink-0" style="border-color: var(--brand); background: var(--brand-soft);">
+              <span class="text-2xl font-extrabold brand-text leading-none">94</span>
+              <span class="text-[9px] font-bold uppercase text-muted">/ 100</span>
+            </div>
+            <div class="space-y-1.5 text-xs">
+              <div class="font-bold text-main">Strong ATS Readiness</div>
+              <div class="text-[11px] text-muted">412 words · 1 Page (Ideal)</div>
+              <div class="flex gap-1.5 pt-0.5">
+                <span class="px-1.5 py-0.5 rounded surface-alt text-[10px] font-semibold text-main">2 Roles</span>
+                <span class="px-1.5 py-0.5 rounded surface-alt text-[10px] font-semibold text-main">18 Skills</span>
+              </div>
+            </div>
+          </div>`
+      },
+      5: {
+        badge: 'Step 5 of 5',
+        title: 'Download & save to local history',
+        desc: 'Export your finished resume in seconds as a clean text-selectable PDF, editable Word (.docx), or plain-text (.txt) file — plus auto-saved local history.',
+        bullets: [
+          'Instant browser-side PDF & DOCX generation (no server queue)',
+          'One-click Copy Plain Text for online job portals',
+          'Temporary browser history lets you restore earlier versions'
+        ],
+        visual: `
+          <div class="w-full max-w-sm space-y-2.5">
+            <div class="surface-card rounded-xl px-4 py-3 shadow-sm flex items-center justify-between">
+              <div class="flex items-center gap-2.5"><span class="px-2 py-1 rounded-md text-[10px] font-bold text-white" style="background: var(--brand);">PDF</span><span class="text-xs font-semibold text-main">amina_tariq_ats_resume.pdf</span></div>
+              <i data-lucide="download" class="w-4 h-4 brand-text"></i>
+            </div>
+            <div class="surface-card rounded-xl px-4 py-3 shadow-sm flex items-center justify-between">
+              <div class="flex items-center gap-2.5"><span class="px-2 py-1 rounded-md text-[10px] font-bold bg-slate-800 text-white">DOCX</span><span class="text-xs font-semibold text-main">Editable Word File</span></div>
+              <i data-lucide="file-down" class="w-4 h-4 text-muted"></i>
+            </div>
+            <div class="surface-card rounded-xl px-4 py-3 shadow-sm flex items-center justify-between">
+              <div class="flex items-center gap-2.5"><span class="px-2 py-1 rounded-md text-[10px] font-bold bg-slate-200 text-slate-800">TXT</span><span class="text-xs font-semibold text-main">Portal Copy-Paste Ready</span></div>
+              <i data-lucide="copy" class="w-4 h-4 text-muted"></i>
+            </div>
+          </div>`
+      }
+    };
+
+    const TEMPLATES = [
+      {
+        id: 'classic',
+        name: 'Classic Executive',
+        badge: '100% ATS Safe',
+        bestFor: 'Finance, Consulting, Management, Operations',
+        fontLabel: 'Georgia / Classic Serif',
+        headerStyle: 'Centered with crisp rule',
+        accent: '#1e293b',
+        description: 'Traditional centered header, crisp horizontal dividers, and authoritative hierarchy trusted by enterprise ATS parsers.',
+        centered: true
+      },
+      {
+        id: 'modern',
+        name: 'Modern Tech Minimal',
+        badge: '99% ATS Safe',
+        bestFor: 'Software Engineering, Product, Data, Design',
+        fontLabel: 'Inter / Clean Sans-Serif',
+        headerStyle: 'Left-aligned accent bar',
+        accent: '#0d9488',
+        description: 'Clean left-aligned sans-serif layout with subtle teal-slate section headers and scannable skill groupings.',
+        centered: false
+      },
+      {
+        id: 'academic',
+        name: 'Academic & Research',
+        badge: '100% ATS Safe',
+        bestFor: 'Graduates, Research, Healthcare, Academia',
+        fontLabel: 'Georgia / Classic Serif',
+        headerStyle: 'Centered structured academic',
+        accent: '#0f766e',
+        description: 'Prioritizes educational credentials, coursework, projects, and certifications with structured clarity.',
+        centered: true
+      },
+      {
+        id: 'compact',
+        name: 'Compact One-Page',
+        badge: '99% ATS Safe',
+        bestFor: 'Early Career, Career Switchers, High-Density CVs',
+        fontLabel: 'Calibri / System Clean',
+        headerStyle: 'Tight left-aligned density',
+        accent: '#334155',
+        description: 'Engineered to pack maximum achievements onto a single crisp page with tight, parser-friendly spacing.',
+        centered: false
+      }
+    ];
+
+    const FAQS = [
+      {
+        q: 'Is ATSResume Studio really free to use?',
+        a: 'Yes. You can fill in your details, run the full 100-point pre-build ATS audit, preview all 4 templates, and export PDF, DOCX, and TXT resumes completely free with no account required.'
+      },
+      {
+        q: 'Are the 4 templates actually ATS-compliant?',
+        a: 'Yes. Every template uses a clean single-column layout, standard text-selectable fonts (Inter, Georgia, or Calibri), and recognized section headings — avoiding tables, sidebars, images, or skill progress bars that trip up parsers.'
+      },
+      {
+        q: 'Where is my resume data stored? Is it private?',
+        a: 'Your resume details and temporary version history are stored locally in your own browser via localStorage. Nothing is transmitted to an external backend or stored on third-party servers.'
+      },
+      {
+        q: 'Can I import my existing resume?',
+        a: 'Yes. You can upload a .json backup to restore every structured field, or upload/paste a .txt or .md resume so the built-in parser extracts your contact header, skills, education, and experience.'
+      },
+      {
+        q: 'Which file formats can I download?',
+        a: 'You can export your final resume as a print-ready PDF, an editable Microsoft Word (.docx) document, or a plain-text (.txt) file — plus copy plain text to your clipboard for quick portal pasting.'
+      },
+      {
+        q: 'Does ATSResume Studio work on mobile and tablet screens?',
+        a: 'Yes. Both the landing page and the 5-step resume builder adapt smoothly from mobile phones to tablets and widescreen desktops.'
+      }
+    ];
+
+    // Safe localStorage helpers
+    function lsGet(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+    function lsSet(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function showToast(msg, type = 'success') {
+      const wrap = document.getElementById('toast-container');
+      const cls = type === 'error' ? 'bg-rose-700 text-white' : type === 'info' ? 'bg-slate-800 text-white' : 'bg-emerald-700 text-white';
+      const el = document.createElement('div');
+      el.className = `toast-enter px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 ${cls}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    // Theme Switcher
+    const themeBtn = document.getElementById('theme-dropdown-btn');
+    const themeMenu = document.getElementById('theme-dropdown-menu');
+
+    function applyTheme(theme) {
+      const chosen = THEME_META[theme] ? theme : 'emerald';
+      document.documentElement.setAttribute('data-theme', chosen);
+      const dot = document.getElementById('theme-current-dot');
+      const lbl = document.getElementById('theme-current-label');
+      if (dot) dot.style.backgroundColor = THEME_META[chosen].dot;
+      if (lbl) lbl.textContent = THEME_META[chosen].label;
+      document.querySelectorAll('[data-theme-option]').forEach(opt => {
+        const active = opt.dataset.themeOption === chosen;
+        opt.classList.toggle('is-active', active);
+        const chk = opt.querySelector('.theme-check');
+        if (chk) chk.classList.toggle('hidden', !active);
+      });
+      lsSet('ats_landing_theme', chosen);
+    }
+
+    themeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      const hidden = themeMenu.classList.contains('hidden');
+      themeMenu.classList.toggle('hidden', !hidden);
+      themeBtn.setAttribute('aria-expanded', String(hidden));
+    });
+    document.querySelectorAll('[data-theme-option]').forEach(opt => {
+      opt.addEventListener('click', () => {
+        applyTheme(opt.dataset.themeOption);
+        themeMenu.classList.add('hidden');
+        themeBtn.setAttribute('aria-expanded', 'false');
+        showToast(`Theme switched to ${THEME_META[opt.dataset.themeOption].label}`, 'info');
+      });
+    });
+    document.addEventListener('click', e => {
+      if (!document.getElementById('theme-dropdown').contains(e.target)) {
+        themeMenu.classList.add('hidden');
+        themeBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Mobile Menu
+    const mobileBtn = document.getElementById('btn-mobile-menu');
+    const mobileNav = document.getElementById('mobile-nav');
+    mobileBtn.addEventListener('click', () => {
+      const open = mobileNav.classList.contains('hidden');
+      mobileNav.classList.toggle('hidden', !open);
+      mobileBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.add('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Bento Mode Pills
+    document.querySelectorAll('[data-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.mode;
+        const m = BENTO_MODES[key];
+        if (!m) return;
+        document.querySelectorAll('[data-mode]').forEach(b => {
+          const active = b.dataset.mode === key;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        document.getElementById('bento-mode-eyebrow').textContent = m.eyebrow;
+        document.getElementById('bento-mode-title').textContent = m.title;
+        document.getElementById('bento-mode-desc').textContent = m.desc;
+      });
+    });
+
+    // How It Works Tabs
+    function renderHowStep(stepNum) {
+      const s = HOW_STEPS[stepNum];
+      if (!s) return;
+      document.querySelectorAll('[data-step-tab]').forEach(t => {
+        const active = Number(t.dataset.stepTab) === stepNum;
+        t.classList.toggle('is-active', active);
+        const badge = t.querySelector('span');
+        if (badge) {
+          badge.className = active
+            ? 'w-6 h-6 rounded-full bg-white/20 text-[11px] font-bold flex items-center justify-center shrink-0'
+            : 'w-6 h-6 rounded-full bg-black/10 text-[11px] font-bold flex items-center justify-center shrink-0';
+        }
+      });
+      document.getElementById('how-badge').textContent = s.badge;
+      document.getElementById('how-title').textContent = s.title;
+      document.getElementById('how-desc').textContent = s.desc;
+      document.getElementById('how-bullets').innerHTML = s.bullets.map(b =>
+        `<li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 brand-text mt-0.5 shrink-0"></i><span>${escapeHtml(b)}</span></li>`
+      ).join('');
+      document.getElementById('how-visual').innerHTML = s.visual;
+      if (window.lucide) window.lucide.createIcons();
+    }
+    document.querySelectorAll('[data-step-tab]').forEach(tab => {
+      tab.addEventListener('click', () => renderHowStep(Number(tab.dataset.stepTab)));
+    });
+
+    // Templates Gallery
+    let activeTplFilter = 'all';
+    let selectedTplId = lsGet('ats_landing_selected_tpl', 'modern');
+
+    function miniResumeMarkup(tpl) {
+      const align = tpl.centered ? 'text-center' : 'text-left';
+      const font = tpl.fontLabel.includes('Serif') ? 'font-serif' : 'font-sans';
+      return `
+        <div class="tpl-preview-box ${font}">
+          <div class="${align} pb-2 mb-2" style="border-bottom: 1.5px solid ${tpl.accent};">
+            <div class="text-[11px] font-bold text-slate-900 leading-tight">Amina Tariq</div>
+            <div class="text-[8.5px] font-semibold mt-0.5" style="color: ${tpl.accent};">Senior Full-Stack Engineer</div>
+            <div class="text-[7px] text-slate-500 mt-0.5">Karachi · amina@example.com · github.com/aminatariq</div>
+          </div>
+          <div class="mb-2">
+            <div class="text-[7px] font-bold uppercase tracking-wider pb-0.5 mb-1 border-b border-slate-200" style="color: ${tpl.accent};">Work Experience</div>
+            <div class="flex justify-between text-[7.5px] font-bold text-slate-900"><span>CloudScale Systems</span><span class="font-normal text-slate-500">2023–Present</span></div>
+            <div class="h-1.5 w-full bg-slate-200 rounded mt-1"></div>
+            <div class="h-1.5 w-11/12 bg-slate-200 rounded mt-1"></div>
+            <div class="h-1.5 w-4/5 bg-slate-200 rounded mt-1"></div>
+          </div>
+          <div class="mb-2">
+            <div class="text-[7px] font-bold uppercase tracking-wider pb-0.5 mb-1 border-b border-slate-200" style="color: ${tpl.accent};">Education</div>
+            <div class="flex justify-between text-[7.5px] font-bold text-slate-900"><span>B.S. Computer Science</span><span class="font-normal text-slate-500">2020</span></div>
+            <div class="text-[7px] text-slate-500">FAST National University (NUCES) · GPA 3.78</div>
+          </div>
+          <div>
+            <div class="text-[7px] font-bold uppercase tracking-wider pb-0.5 mb-1 border-b border-slate-200" style="color: ${tpl.accent};">Skills</div>
+            <div class="h-1.5 w-5/6 bg-slate-200 rounded mt-1"></div>
+            <div class="h-1.5 w-3/4 bg-slate-200 rounded mt-1"></div>
+          </div>
+          <div class="tpl-preview-fade"></div>
+        </div>
+      `;
+    }
+
+    function renderTemplates() {
+      const container = document.getElementById('template-gallery');
+      const items = activeTplFilter === 'all' ? TEMPLATES : TEMPLATES.filter(t => t.id === activeTplFilter);
+      container.className = items.length === 1
+        ? 'grid grid-cols-1 max-w-sm mx-auto gap-5'
+        : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5';
+
+      container.innerHTML = items.map(tpl => {
+        const isPicked = selectedTplId === tpl.id;
+        return `
+          <article class="tpl-card surface-card rounded-2xl p-4 flex flex-col justify-between gap-3.5 shadow-sm transition hover:shadow-md ${isPicked ? 'ring-2 ring-[var(--brand)]' : ''}">
+            <div class="space-y-3">
+              ${miniResumeMarkup(tpl)}
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <i data-lucide="shield-check" class="w-3 h-3"></i>${tpl.badge}
+                  </span>
+                  ${isPicked ? '<span class="text-[10px] font-bold brand-text">Selected</span>' : ''}
+                </div>
+                <h3 class="text-sm font-bold text-main">${tpl.name}</h3>
+                <p class="text-[11px] text-muted leading-relaxed">${tpl.description}</p>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
+              <span class="text-[10px] text-muted truncate">${tpl.bestFor.split(',')[0]}</span>
+              <button type="button" data-preview-tpl="${tpl.id}" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold btn-outline-brand cursor-pointer">
+                <span>Preview</span>
+                <i data-lucide="eye" class="w-3 h-3"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-preview-tpl]').forEach(btn => {
+        btn.addEventListener('click', () => openTemplateModal(btn.dataset.previewTpl));
+      });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    document.querySelectorAll('[data-tpl-filter]').forEach(pill => {
+      pill.addEventListener('click', () => {
+        activeTplFilter = pill.dataset.tplFilter;
+        document.querySelectorAll('[data-tpl-filter]').forEach(p => {
+          p.classList.toggle('is-active', p.dataset.tplFilter === activeTplFilter);
+        });
+        renderTemplates();
+      });
+    });
+
+    // Template Preview Modal
+    const tplModal = document.getElementById('tpl-modal');
+    let modalTplId = null;
+
+    function openTemplateModal(id) {
+      const tpl = TEMPLATES.find(t => t.id === id);
+      if (!tpl) return;
+      modalTplId = id;
+      document.getElementById('tpl-modal-title').textContent = tpl.name;
+      document.getElementById('tpl-modal-badge').textContent = tpl.badge;
+      document.getElementById('tpl-modal-bestfor').textContent = `Best for: ${tpl.bestFor}`;
+      document.getElementById('tpl-modal-font').textContent = `Default font: ${tpl.fontLabel}`;
+
+      const align = tpl.centered ? 'text-center' : 'text-left';
+      const font = tpl.fontLabel.includes('Serif') ? 'font-serif' : 'font-sans';
+      document.getElementById('tpl-modal-body').innerHTML = `
+        <div class="bg-white text-slate-900 rounded-xl shadow-md border border-slate-200 p-6 sm:p-8 max-w-xl mx-auto ${font} text-xs leading-relaxed">
+          <div class="${align} pb-4 mb-4" style="border-bottom: 2px solid ${tpl.accent};">
+            <div class="text-xl font-bold text-slate-900">Amina Tariq</div>
+            <div class="text-xs font-semibold mt-1" style="color: ${tpl.accent};">Senior Full-Stack Software Engineer</div>
+            <div class="text-[11px] text-slate-500 mt-1">amina.tariq@example.com • +92 300 555 0194 • Karachi, Pakistan • linkedin.com/in/aminatariq</div>
+          </div>
+          <div class="mb-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider pb-1 mb-2 border-b border-slate-300" style="color: ${tpl.accent};">Professional Summary</div>
+            <p class="text-slate-700">Full-Stack Software Engineer with 5+ years of experience building scalable web applications, distributed APIs, and accessible user interfaces. Proven track record of reducing latency by 42% and leading cross-functional product launches.</p>
+          </div>
+          <div class="mb-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider pb-1 mb-2 border-b border-slate-300" style="color: ${tpl.accent};">Work Experience</div>
+            <div class="flex justify-between font-bold text-slate-900"><span>Senior Software Engineer — CloudScale Systems</span><span class="text-slate-500 font-normal">Jan 2023 – Present</span></div>
+            <ul class="list-disc pl-4 mt-1.5 space-y-1 text-slate-700">
+              <li>Architected a microservices billing pipeline in Node.js and PostgreSQL processing $2.4M+ in monthly transactions with 99.98% uptime.</li>
+              <li>Reduced frontend bundle size by 38% and improved Core Web Vitals LCP from 3.1s to 1.4s across React dashboards.</li>
+            </ul>
+          </div>
+          <div class="mb-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider pb-1 mb-2 border-b border-slate-300" style="color: ${tpl.accent};">Education</div>
+            <div class="flex justify-between font-bold text-slate-900"><span>B.S. in Computer Science</span><span class="text-slate-500 font-normal">2020</span></div>
+            <div class="text-slate-600">FAST National University (NUCES) · Karachi, Pakistan · GPA: 3.78 / 4.00</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider pb-1 mb-2 border-b border-slate-300" style="color: ${tpl.accent};">Skills</div>
+            <div class="text-slate-700"><strong>Technical:</strong> TypeScript, JavaScript, Python, SQL, Node.js, React, PostgreSQL, Redis</div>
+            <div class="text-slate-700 mt-0.5"><strong>Tools:</strong> Docker, Kubernetes, AWS (ECS, S3, Lambda), GitHub Actions, Terraform</div>
+          </div>
+        </div>
+      `;
+      tplModal.classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeTemplateModal() { tplModal.classList.add('hidden'); }
+    document.getElementById('btn-close-tpl-modal').addEventListener('click', closeTemplateModal);
+    document.getElementById('btn-modal-dismiss').addEventListener('click', closeTemplateModal);
+    document.getElementById('btn-use-template').addEventListener('click', () => {
+      if (modalTplId) {
+        selectedTplId = modalTplId;
+        lsSet('ats_landing_selected_tpl', selectedTplId);
+        const tpl = TEMPLATES.find(t => t.id === selectedTplId);
+        renderTemplates();
+        closeTemplateModal();
+        showToast(`${tpl.name} selected as your starting template!`, 'success');
+      }
+    });
+    tplModal.addEventListener('click', e => { if (e.target === tplModal) closeTemplateModal(); });
+    document.querySelectorAll('[data-open-tpl]').forEach(btn => {
+      btn.addEventListener('click', () => openTemplateModal(btn.dataset.openTpl));
+    });
+
+    // Comparison Modal
+    const compareModal = document.getElementById('compare-modal');
+    document.getElementById('btn-compare-templates').addEventListener('click', () => {
+      document.getElementById('compare-tbody').innerHTML = TEMPLATES.map(t => `
+        <tr>
+          <td class="py-3 pr-4 font-bold whitespace-nowrap">${t.name}</td>
+          <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">${t.badge}</span></td>
+          <td class="py-3 px-3 text-muted">${t.fontLabel}</td>
+          <td class="py-3 px-3 text-muted">${t.headerStyle}</td>
+          <td class="py-3 pl-3 text-muted">${t.bestFor}</td>
+        </tr>
+      `).join('');
+      compareModal.classList.remove('hidden');
+    });
+    document.getElementById('btn-close-compare').addEventListener('click', () => compareModal.classList.add('hidden'));
+    compareModal.addEventListener('click', e => { if (e.target === compareModal) compareModal.classList.add('hidden'); });
+
+    // FAQs Accordion
+    const faqList = document.getElementById('faq-list');
+    faqList.innerHTML = FAQS.map((item, idx) => `
+      <div class="faq-item ${idx === 0 ? 'is-open' : ''}">
+        <button type="button" class="faq-trigger w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer" aria-expanded="${idx === 0}">
+          <span class="text-sm sm:text-[15px] font-bold text-main">${escapeHtml(item.q)}</span>
+          <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted shrink-0"></i>
+        </button>
+        <div class="faq-body">
+          <div class="faq-body-inner">
+            <p class="px-5 pb-4 text-xs sm:text-sm text-muted leading-relaxed">${escapeHtml(item.a)}</p>
+          </div>
+        </div>
+      </div>
+    `).join('');
+    faqList.querySelectorAll('.faq-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.faq-item');
+        const opening = !card.classList.contains('is-open');
+        faqList.querySelectorAll('.faq-item').forEach(el => {
+          el.classList.remove('is-open');
+          el.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+        });
+        if (opening) {
+          card.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // Feedback Form
+    const FB_KEY = 'ats_studio_feedback_v1';
+    let fbType = 'Suggestion';
+    let fbRating = 4;
+
+    document.querySelectorAll('[data-fb-type]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        fbType = btn.dataset.fbType;
+        document.querySelectorAll('[data-fb-type]').forEach(b => b.classList.toggle('is-active', b === btn));
+      });
+    });
+
+    function paintStars(rating) {
+      fbRating = rating;
+      document.querySelectorAll('[data-star]').forEach(st => {
+        st.classList.toggle('is-lit', Number(st.dataset.star) <= rating);
+      });
+      document.getElementById('fb-rating-label').textContent = `${rating} / 5`;
+    }
+    document.querySelectorAll('[data-star]').forEach(st => {
+      st.addEventListener('click', () => paintStars(Number(st.dataset.star)));
+    });
+
+    function renderFeedbackHistory() {
+      const entries = lsGet(FB_KEY, []);
+      document.getElementById('fb-count').textContent = String(entries.length);
+      const list = document.getElementById('fb-history-list');
+      if (!entries.length) {
+        list.innerHTML = '<p class="text-xs text-muted py-2">No feedback submitted yet.</p>';
+        return;
+      }
+      list.innerHTML = entries.map(e => `
+        <div class="rounded-xl surface-alt p-3 text-xs space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold brand-text">${escapeHtml(e.type)}</span>
+            <span class="text-[10px] text-muted">${escapeHtml(e.date)} · ${e.rating}/5 ★</span>
+          </div>
+          <p class="text-main leading-relaxed">${escapeHtml(e.message)}</p>
+          ${e.name ? `<div class="text-[10px] text-muted">— ${escapeHtml(e.name)}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('feedback-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const message = document.getElementById('fb-message').value.trim();
+      if (!message) {
+        showToast('Please write your suggestion or complaint before submitting.', 'error');
+        return;
+      }
+      const entry = {
+        id: 'fb-' + Date.now(),
+        type: fbType,
+        rating: fbRating,
+        name: document.getElementById('fb-name').value.trim(),
+        email: document.getElementById('fb-email').value.trim(),
+        message,
+        date: new Date().toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })
+      };
+      const existing = lsGet(FB_KEY, []);
+      existing.unshift(entry);
+      lsSet(FB_KEY, existing.slice(0, 20));
+      e.target.reset();
+      paintStars(4);
+      renderFeedbackHistory();
+      document.getElementById('fb-history-panel').classList.remove('hidden');
+      showToast('Thank you! Your feedback has been saved.', 'success');
+    });
+
+    document.getElementById('btn-toggle-fb-history').addEventListener('click', () => {
+      document.getElementById('fb-history-panel').classList.toggle('hidden');
+    });
+    document.getElementById('btn-clear-fb').addEventListener('click', () => {
+      lsSet(FB_KEY, []);
+      renderFeedbackHistory();
+      showToast('Saved feedback cleared.', 'info');
+    });
+
+    // Scroll to Top
+    document.getElementById('btn-scroll-top').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Escape closes modals
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeTemplateModal();
+        compareModal.classList.add('hidden');
+      }
+    });
+
+    // Init
+    applyTheme(lsGet('ats_landing_theme', 'emerald'));
+    renderHowStep(1);
+    renderTemplates();
+    renderFeedbackHistory();
+    document.getElementById('copyright-year').textContent = String(new Date().getFullYear());
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>
